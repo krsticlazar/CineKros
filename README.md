@@ -6,6 +6,18 @@ A bilingual movie recommendation application developed as Lazar Krstić's bachel
 
 **Try CineKros:** [Open the live application](https://cinekros.lazarkrstic.com/) · **Project presentation:** [View the presentation](https://cinekros-presentation.lazarkrstic.com/)
 
+**Try this query (EN):**
+
+```text
+Science fiction movies released between 1990 and 2015 about time travel and changing the past.
+```
+
+**Isprobaj ovaj upit (SR):**
+
+```text
+Naučnofantastični filmovi od 1990. do 2015. godine o putovanju kroz vreme i menjanju prošlosti.
+```
+
 Users describe their preferences in English or Serbian, including Serbian Cyrillic. Gemini interprets the request into structured criteria; the ASP.NET Core backend validates them and PostgreSQL applies mandatory metadata and actor ALL/ANY/exclude filters. Descriptive preferences are ranked with a local multilingual E5 encoder and exact pgvector cosine search. Hard-filter-only requests skip the encoder. Each response contains at most ten movies.
 
 The current catalog contains **9,730 movies** and **19,460 English/Serbian document vectors**. Gemini does not select movies or generate SQL. English and Serbian search use separate vector columns with no language fallback or silent relaxation of hard filters.
